@@ -28,7 +28,7 @@ To use Docker on your desktop, you need to install one of the following:
 You will need valid IBM Cloud credentials to access the Quantum Processing Unit (QPU). Make sure your account is set up and ready before starting the exercises.
 
 Please refer to the [Set up your IBM Cloud account](https://quantum.cloud.ibm.com/docs/en/guides/cloud-setup) guide to create and configure your account.
-After completing the setup, save your access credentials by following the instructions in [Save your login credentials](https://quantum.cloud.ibm.com/docs/en/guides/save-credentials) at a text note. You will need an `API key` and `CRNs(Compute Resource Names)` to access to the QPUs.
+After completing the setup, save your access credentials by following the instructions in [Save your login credentials](https://quantum.cloud.ibm.com/docs/en/guides/save-credentials) at a text note. You will need an `API key` and `CRNs(Cloud Resource Names)` to access the QPUs.
 
 
 ## Prepare SSH connection to the Github
@@ -56,7 +56,7 @@ If you successfully created the Slurm cluster, you should see six containers run
 
 Please follow the installation guide to install the QRMI and Spank plugins. 
 
-After installing the QRMI and Spank plugins, your next step is to creater a quantum partition in slurm, copy the provided scripts into the shared slurm directory, and update critical configuration files.
+After installing the QRMI and Spank plugins, your next step is to create a quantum partition in slurm, copy the provided scripts into the shared slurm directory, and update critical configuration files.
 
 <details>
 <summary>
@@ -204,7 +204,7 @@ Use the following command to edit `qrmi_config.json`:
 
 
 ```bash
-((pyenv) ) [root@c1 /]# vi /etc/slrum/qrmi_config.json
+((pyenv) ) [root@c1 /]# vi /etc/slurm/qrmi_config.json
 ```
 
 Next, edit the file by pressing `i` to enter insert mode in vi. Add the quantum backends you can access using your `IAM APIKEY` and `CRN`. Refer to [this guide](https://quantum.cloud.ibm.com/docs/en/guides/save-credentials#find-your-access-credentials) to learn how to find your access credentials. Below is an example of adding three QPUs available with your Open Plan:
