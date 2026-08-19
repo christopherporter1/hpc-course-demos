@@ -6,7 +6,7 @@
 #SBATCH --cpus-per-task=1
 #SBATCH --partition=quantum
 #SBATCH --gres=qpu:1
-#SBATCH --qpu=ibm_torino
+#SBATCH --qpu=ibm_fez
 
 source /shared/pyenv/bin/activate
 srun python /shared/chapters/ch4/sqd/execution.py

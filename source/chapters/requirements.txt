@@ -2,3 +2,5 @@ ffsim
 qiskit_addon_sqd
 python-dotenv
 mpi4py
+qiskit_ibm_runtime>=0.30.0
+qiskit_qasm3_import

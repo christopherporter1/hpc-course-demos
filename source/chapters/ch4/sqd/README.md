@@ -7,3 +7,8 @@ POSTPROCESSING_JOB=$(sbatch --parsable --dependency=afterok:$EXECUTE_JOB postpro
 watch squeue
 ```
 When all jobs have completed press ctrl+c to return to the command line.
+
+> **Backend name:** `optimization.sh` and `execution.sh` request `--qpu=ibm_fez`,
+> which every IBM Quantum Open Plan account can access. If you want a different
+> backend, change it to one listed in your `qrmi_config.json`. Requesting a backend
+> your instance can't access will cause the job to fail to acquire the QPU resource.

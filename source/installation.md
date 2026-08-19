@@ -237,7 +237,7 @@ Example:
       }
     },
     {
-      "name": "ibm_torino",
+      "name": "ibm_kingston",
       "type": "qiskit-runtime-service",
       "environment": {
         "QRMI_IBM_QRS_ENDPOINT": "https://quantum.cloud.ibm.com/api/v1",
@@ -343,7 +343,7 @@ Now you are all set. Follow the course notebooks and videos to begin your Quantu
 # Convenient Linux commands to update devices or output locations:
 To update the --qpu flag in all your scripts run:
 ```bash
-find . -name "*.sh" -exec sed -i 's/^#SBATCH --qpu=.*/#SBATCH --qpu=ibm_torino/' {} +
+find . -name "*.sh" -exec sed -i 's/^#SBATCH --qpu=.*/#SBATCH --qpu=ibm_fez/' {} +
 ```
 To change the output location of all slurm .out files update the ```|#SBATCH --output=slurm-%j.out|g' {} \;``` part of this command with the output path and file name you would like. 
 ```bash
