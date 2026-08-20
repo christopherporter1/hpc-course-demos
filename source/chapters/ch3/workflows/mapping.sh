@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --partition=normal
-#SBATCH --qpu=ibm_torino
+#SBATCH --qpu=ibm_fez
 
 # Your script goes here
 source /shared/pyenv/bin/activate

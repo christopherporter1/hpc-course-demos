@@ -9,6 +9,7 @@ This document provides guidance on setting up an environment for the HPC course 
 - [Building and installing QRMI and SPANK Plugins](#building-and-installing-qrmi-and-spank-plugins)
 - [Modify configurations for this course](#configure-slurmconf-and-qrmi_configjson)
 - [Copy course files and install Course Requirements](#copy-and-install-requirements)
+- [Troubleshooting](#troubleshooting)
 
 # Pre-requisites
 
@@ -237,7 +238,7 @@ Example:
       }
     },
     {
-      "name": "ibm_torino",
+      "name": "ibm_kingston",
       "type": "qiskit-runtime-service",
       "environment": {
         "QRMI_IBM_QRS_ENDPOINT": "https://quantum.cloud.ibm.com/api/v1",
@@ -343,9 +344,48 @@ Now you are all set. Follow the course notebooks and videos to begin your Quantu
 # Convenient Linux commands to update devices or output locations:
 To update the --qpu flag in all your scripts run:
 ```bash
-find . -name "*.sh" -exec sed -i 's/^#SBATCH --qpu=.*/#SBATCH --qpu=ibm_torino/' {} +
+find . -name "*.sh" -exec sed -i 's/^#SBATCH --qpu=.*/#SBATCH --qpu=ibm_fez/' {} +
 ```
 To change the output location of all slurm .out files update the ```|#SBATCH --output=slurm-%j.out|g' {} \;``` part of this command with the output path and file name you would like. 
 ```bash
 find ~/hpc-course-demos -name "*.sh" -exec grep -l "#SBATCH --output=" {} \; -exec sed -i 's|#SBATCH --output=.*|#SBATCH --output=slurm-%j.out|g' {} \;
 ```
+
+# Troubleshooting
+
+## `ffsim` crashes with "Illegal instruction (core dumped)" — Apple Silicon (macOS)
+
+On Apple Silicon Macs the pre-built `ffsim` wheel from PyPI can crash inside the
+container during the mapping / transpilation step, with an error like
+`srun: error: c1: task 0: Illegal instruction (core dumped)`. A tell-tale symptom
+is that `data/circuits.qpy` ends up only ~20 bytes (just the file header), because
+the process died mid-write. The wheel's native (Rust) extension uses CPU
+instructions the container's emulated CPU does not support.
+
+The fix is to rebuild `ffsim` from source in the shared virtual environment (the
+container image already ships the Rust toolchain and OpenBLAS, so no extra setup is
+needed):
+
+```bash
+docker exec -it c1 bash
+source /shared/pyenv/bin/activate
+source ~/.cargo/env
+pip install --force-reinstall --no-binary ffsim ffsim
+```
+
+Re-run the mapping job afterward; `data/circuits.qpy` should now be well over 100 KB.
+This note only applies to Apple Silicon — on Windows/Intel-Linux the stock wheel works
+as-is.
+
+## Compute nodes show `drain` in `sinfo`
+
+If `sinfo` reports the `c1`/`c2` nodes as `drain` (or `down`), resume them before
+submitting jobs to the `normal` partition:
+
+```bash
+docker exec slurmctld scontrol update 'NodeName=c[1-2]' State=RESUME
+```
+
+> **macOS / zsh note:** the quotes around `'NodeName=c[1-2]'` are required in zsh
+> (the default macOS shell); without them zsh tries to expand `c[1-2]` as a filename
+> glob and fails with `no matches found`. On bash the quotes are harmless.
